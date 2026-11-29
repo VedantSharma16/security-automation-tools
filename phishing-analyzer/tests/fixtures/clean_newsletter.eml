@@ -1,0 +1,26 @@
+Authentication-Results: mx.corp.example; spf=pass smtp.mailfrom=github.com;
+ dkim=pass header.d=github.com; dmarc=pass header.from=github.com
+From: "GitHub" <noreply@github.com>
+To: dev@corp.example
+Subject: Your weekly repository digest
+Message-ID: <digest-42@github.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============5176913169350196788=="
+
+--===============5176913169350196788==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Here is what happened in your repositories this week.
+See https://github.com/notifications for details.
+
+--===============5176913169350196788==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Here is what happened this week.</p><a href=3D"https://github.=
+com/notifications">github.com/notifications</a></body></html>
+
+--===============5176913169350196788==--

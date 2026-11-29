@@ -1,0 +1,20 @@
+{
+  "_comment": "Brand name -> legitimate registrable domains. Used for lookalike-domain and display-name impersonation checks. Extend per organisation (add your own company first).",
+  "paypal": ["paypal.com", "paypal.me"],
+  "microsoft": ["microsoft.com", "office.com", "live.com", "outlook.com", "microsoftonline.com", "office365.com", "sharepoint.com"],
+  "apple": ["apple.com", "icloud.com"],
+  "google": ["google.com", "gmail.com", "youtube.com"],
+  "amazon": ["amazon.com", "amazon.co.uk", "amazon.com.au", "amazonaws.com"],
+  "netflix": ["netflix.com"],
+  "docusign": ["docusign.com", "docusign.net"],
+  "dropbox": ["dropbox.com"],
+  "linkedin": ["linkedin.com"],
+  "dhl": ["dhl.com"],
+  "fedex": ["fedex.com"],
+  "chase": ["chase.com"],
+  "wellsfargo": ["wellsfargo.com"],
+  "commbank": ["commbank.com.au"],
+  "adobe": ["adobe.com"],
+  "github": ["github.com"],
+  "okta": ["okta.com"]
+}

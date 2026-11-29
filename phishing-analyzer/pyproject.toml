@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phishlens"
+version = "0.1.0"
+description = "Static phishing email analyzer: header authentication, lookalike-domain URLs, malicious attachments, IOC export, and a grounded LLM verdict narrative."
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.30.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+phishlens = "phishlens.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["phishlens*"]
+
+[tool.setuptools.package-data]
+phishlens = ["data/*.json"]
