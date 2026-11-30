@@ -1,0 +1,29 @@
+From: "GitHub" <noreply@github.com>
+To: jane.doe@example.org
+Subject: Your weekly digest
+Message-ID: <digest-2026-48@github.com>
+Authentication-Results:
+ mx.example.org; spf=pass smtp.mailfrom=github.com; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============4665036603267865444=="
+
+--===============4665036603267865444==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Here is what happened in your repositories this week.
+https://github.com/notifications
+
+Unsubscribe at any time from your settings.
+
+--===============4665036603267865444==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>Weekly digest. <a href=3D"https://github.com/notifications">View notificat=
+ions</a></p><p><a href=3D"https://github.com/settings/notifications">Unsubscr=
+ibe</a></p>
+
+--===============4665036603267865444==--

@@ -1,0 +1,19 @@
+From: "Daniel Ortiz (CFO)" <daniel.ortiz@examp1e-corp.com>
+Reply-To: d.ortiz.cfo@gmail-mailbox.net
+To: accounts.payable@example-corp.com
+Subject: Urgent wire transfer - confidential
+Date: Mon, 30 Nov 2026 06:55:02 +0000
+Message-ID: <0193@examp1e-corp.com>
+Authentication-Results: mx.example-corp.com; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi,
+
+I need you to process a wire transfer today for a new vendor. Updated bank de=
+tails attached in the invoice. I am in a meeting all afternoon so do not call=
+ - please keep this confidential until the acquisition is announced.
+
+Thanks,
+Daniel
