@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sigma-hunt"
+version = "0.1.0"
+description = "A dependency-light Sigma rule engine for log hunting, correlation and detection-as-code testing."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+sigma-hunt = "sigma_hunt.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sigma_hunt*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

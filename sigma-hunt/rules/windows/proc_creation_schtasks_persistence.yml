@@ -1,0 +1,38 @@
+title: Scheduled Task Created From User-Writable Path
+id: 5a2c8e6f-1d3b-4c7a-8e9f-0b4d6c2a1e05
+status: experimental
+description: schtasks /create pointing at a binary in a user-writable directory — a common persistence foothold.
+author: sigma-hunt
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains: '/create'
+  susp_path:
+    CommandLine|contains:
+      - '\AppData\'
+      - '\Temp\'
+      - '\Users\Public\'
+      - '\ProgramData\'
+  condition: selection and susp_path
+fields:
+  - User
+  - CommandLine
+falsepositives:
+  - Per-user software updaters (browsers, chat clients) installed under AppData
+level: medium
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.005
+tests:
+  match:
+    - Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks /create /sc onlogon /tn Updater /tr C:\Users\Public\b.exe'
+  no_match:
+    - Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks /query /fo LIST'
+    - Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks /create /tn Backup /tr "C:\Program Files\Backup\run.exe"'

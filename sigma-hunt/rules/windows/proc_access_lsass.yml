@@ -1,0 +1,50 @@
+title: Suspicious LSASS Process Access
+id: 9d1a5c3e-4b6f-4f0a-b8e2-3c7d1e5f6a03
+status: stable
+description: >
+  A process opened lsass.exe with access rights typical of credential dumping
+  tools (Mimikatz sekurlsa, procdump -ma, comsvcs MiniDump).
+author: sigma-hunt
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    EventID: 10
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+  filter_trusted:
+    SourceImage|startswith:
+      - 'C:\Program Files\Windows Defender\'
+      - 'C:\ProgramData\Microsoft\Windows Defender\Platform\'
+  condition: selection and not filter_trusted
+fields:
+  - SourceImage
+  - GrantedAccess
+  - User
+falsepositives:
+  - EDR / AV products not covered by the filter
+level: critical
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+tests:
+  match:
+    - EventID: 10
+      SourceImage: 'C:\Users\Public\m.exe'
+      TargetImage: 'C:\Windows\system32\lsass.exe'
+      GrantedAccess: '0x1010'
+  no_match:
+    - EventID: 10
+      SourceImage: 'C:\Program Files\Windows Defender\MsMpEng.exe'
+      TargetImage: 'C:\Windows\system32\lsass.exe'
+      GrantedAccess: '0x1fffff'
+    - EventID: 10
+      SourceImage: 'C:\Windows\System32\svchost.exe'
+      TargetImage: 'C:\Windows\system32\lsass.exe'
+      GrantedAccess: '0x1000'

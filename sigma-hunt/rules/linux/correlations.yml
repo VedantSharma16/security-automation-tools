@@ -1,0 +1,57 @@
+title: SSH Brute Force From Single Source
+id: c0a1b2c3-d4e5-4f60-8a1b-2c3d4e5f6a09
+status: stable
+description: Five or more failed SSH logins from one source IP within two minutes.
+correlation:
+  type: event_count
+  rules:
+    - ssh_failed_login
+  group-by:
+    - src_ip
+  timespan: 2m
+  condition:
+    gte: 5
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+---
+title: SSH Password Spray
+id: c0a1b2c3-d4e5-4f60-8a1b-2c3d4e5f6a10
+status: stable
+description: One source trying four or more distinct usernames within five minutes.
+correlation:
+  type: value_count
+  rules:
+    - ssh_failed_login
+  group-by:
+    - src_ip
+  timespan: 5m
+  condition:
+    field: user
+    gte: 4
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110.003
+---
+title: SSH Login Success After Failures
+id: c0a1b2c3-d4e5-4f60-8a1b-2c3d4e5f6a11
+status: experimental
+description: >
+  An external source that failed SSH authentication then logged in
+  successfully within ten minutes — the brute force may have worked.
+correlation:
+  type: temporal
+  rules:
+    - ssh_failed_login
+    - ssh_successful_login
+  group-by:
+    - src_ip
+  timespan: 10m
+level: critical
+tags:
+  - attack.credential_access
+  - attack.initial_access
+  - attack.t1110
+  - attack.t1078

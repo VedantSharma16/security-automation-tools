@@ -1,0 +1,32 @@
+title: SSH Successful Login
+id: 8e1f3a5c-7b2d-4c6e-9a0f-1d3b5e7c9a08
+name: ssh_successful_login
+status: stable
+description: Successful SSH authentication. Informational; used by the "failure then success" temporal correlation.
+author: sigma-hunt
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    program: sshd
+    message|startswith: 'Accepted '
+  filter_internal:
+    src_ip|cidr: '10.0.0.0/8'
+  condition: selection and not filter_internal
+fields:
+  - src_ip
+  - user
+level: informational
+tags:
+  - attack.initial_access
+  - attack.t1078
+tests:
+  match:
+    - program: sshd
+      message: 'Accepted password for admin from 198.51.100.7 port 52200 ssh2'
+      src_ip: 198.51.100.7
+  no_match:
+    - program: sshd
+      message: 'Accepted publickey for deploy from 10.0.0.5 port 51000 ssh2'
+      src_ip: 10.0.0.5

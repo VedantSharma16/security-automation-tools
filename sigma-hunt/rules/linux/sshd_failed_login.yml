@@ -1,0 +1,36 @@
+title: SSH Authentication Failure
+id: 2b8d4f6a-3c1e-4a9b-8d7f-5e0c2a4b6d07
+name: ssh_failed_login
+status: stable
+description: A single failed SSH password / invalid-user attempt. Low on its own; feeds the brute-force and spray correlations.
+author: sigma-hunt
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    program: sshd
+  keywords_fail:
+    message|contains:
+      - 'Failed password'
+      - 'Invalid user'
+      - 'authentication failure'
+  condition: selection and keywords_fail
+fields:
+  - src_ip
+  - user
+level: informational
+tags:
+  - attack.credential_access
+  - attack.t1110
+tests:
+  match:
+    - program: sshd
+      message: 'Failed password for root from 198.51.100.7 port 52114 ssh2'
+    - program: sshd
+      message: 'Invalid user oracle from 198.51.100.7 port 52120'
+  no_match:
+    - program: sshd
+      message: 'Accepted publickey for deploy from 10.0.0.5 port 51000 ssh2'
+    - program: sudo
+      message: 'pam_unix(sudo:auth): authentication failure; user=bob'
