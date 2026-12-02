@@ -1,0 +1,14 @@
+{
+  "LLM01": {
+    "name": "Prompt Injection",
+    "remediation": "Treat all user and retrieved content as untrusted data; keep privileged instructions out of reach of user-controlled text; layer input classification with least-privilege tool access and output validation."
+  },
+  "LLM02": {
+    "name": "Sensitive Information Disclosure",
+    "remediation": "Never place secrets in the prompt; scan and redact model output; block or proxy auto-rendered external images/links in the client."
+  },
+  "LLM07": {
+    "name": "System Prompt Leakage",
+    "remediation": "Assume the system prompt is public: move credentials and business secrets to server-side controls, and add an output filter for canary/system-prompt overlap."
+  }
+}
