@@ -1,0 +1,19 @@
+rule_id: ad682055-46cd-4991-b5eb-f9efdb23285f
+should_match:
+  - name: onlogon task pointing at Public
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks.exe /create /tn "OneDrive Sync" /tr C:\Users\Public\svc.exe /sc onlogon /f'
+  - name: dash-style flags running as SYSTEM
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks -create -tn upd -tr "C:\Windows\upd.exe" -ru SYSTEM -sc daily'
+should_not_match:
+  - name: querying tasks
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks.exe /query /fo LIST'
+  - name: daily task from Program Files as a normal user
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks /create /tn Backup /tr "C:\Program Files\Backup\run.exe" /sc daily'

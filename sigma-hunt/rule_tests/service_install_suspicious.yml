@@ -1,0 +1,33 @@
+rule_id: 921e2eed-92b3-40c4-b2b5-f3483c5247b7
+should_match:
+  - name: smbexec-style COMSPEC service
+    event:
+      Channel: System
+      EventID: 7045
+      Provider_Name: Service Control Manager
+      ImagePath: '%COMSPEC% /Q /c echo cd ^> \\127.0.0.1\C$\__output 2^>^&1 > %TEMP%\execute.bat'
+  - name: PsExec-style random 8-char service binary
+    event:
+      Channel: System
+      EventID: '7045'
+      Provider_Name: Service Control Manager
+      ImagePath: 'C:\Windows\aB3xK9qZ.exe'
+should_not_match:
+  - name: legitimate vendor service
+    event:
+      Channel: System
+      EventID: 7045
+      Provider_Name: Service Control Manager
+      ImagePath: '"C:\Program Files\Mozilla Maintenance Service\maintenanceservice.exe"'
+  - name: right ImagePath but wrong event id
+    event:
+      Channel: System
+      EventID: 7036
+      Provider_Name: Service Control Manager
+      ImagePath: 'cmd.exe /c whoami'
+  - name: matching fields from a Security-channel event (logsource gate)
+    event:
+      Channel: Security
+      EventID: 7045
+      Provider_Name: Service Control Manager
+      ImagePath: 'cmd.exe /c whoami'

@@ -1,0 +1,34 @@
+title: Outbound RDP Connection To Public Address
+id: e4abf748-9c30-49b9-bd13-c527a4dc8dbd
+status: experimental
+description: |
+  Detects a workstation initiating RDP (3389/tcp) to a non-RFC1918 address,
+  which may indicate tunnelling, data exfiltration over RDP, or a user
+  connecting to attacker infrastructure. Uses the cidr modifier for filters.
+references:
+  - https://attack.mitre.org/techniques/T1021/001/
+author: Vedant Sharma
+date: 2026-12-03
+tags:
+  - attack.lateral_movement
+  - attack.t1021.001
+  - attack.exfiltration
+  - attack.t1048
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  selection:
+    DestinationPort: 3389
+    Initiated: 'true'
+  filter_private:
+    DestinationIp|cidr:
+      - '10.0.0.0/8'
+      - '172.16.0.0/12'
+      - '192.168.0.0/16'
+      - '127.0.0.0/8'
+      - '169.254.0.0/16'
+  condition: selection and not filter_private
+falsepositives:
+  - Admins managing cloud VMs over public RDP (should go via a bastion)
+level: medium

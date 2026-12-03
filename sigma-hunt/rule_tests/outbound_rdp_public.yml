@@ -1,0 +1,27 @@
+rule_id: e4abf748-9c30-49b9-bd13-c527a4dc8dbd
+should_match:
+  - name: RDP to documentation-range public IP
+    event:
+      Image: 'C:\Windows\System32\mstsc.exe'
+      DestinationIp: 198.51.100.23
+      DestinationPort: 3389
+      Initiated: 'true'
+  - name: Initiated stored as JSON boolean, port as string
+    event:
+      Image: 'C:\Windows\System32\mstsc.exe'
+      DestinationIp: 203.0.113.9
+      DestinationPort: '3389'
+      Initiated: true
+should_not_match:
+  - name: internal RDP jump
+    event:
+      Image: 'C:\Windows\System32\mstsc.exe'
+      DestinationIp: 10.20.30.40
+      DestinationPort: 3389
+      Initiated: 'true'
+  - name: inbound RDP
+    event:
+      Image: 'C:\Windows\System32\svchost.exe'
+      DestinationIp: 198.51.100.23
+      DestinationPort: 3389
+      Initiated: 'false'

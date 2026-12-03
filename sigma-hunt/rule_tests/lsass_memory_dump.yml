@@ -1,0 +1,38 @@
+rule_id: 3c4b9e06-9484-43ca-9045-2ede27eae97c
+should_match:
+  - name: mimikatz-style read access from user-writable path
+    event:
+      Channel: Microsoft-Windows-Sysmon/Operational
+      EventID: 10
+      SourceImage: 'C:\Users\Public\svc.exe'
+      TargetImage: 'C:\Windows\system32\lsass.exe'
+      GrantedAccess: '0x1010'
+  - name: full access (procdump -ma)
+    event:
+      Channel: Microsoft-Windows-Sysmon/Operational
+      EventID: 10
+      SourceImage: 'C:\Tools\procdump64.exe'
+      TargetImage: 'C:\Windows\System32\LSASS.EXE'
+      GrantedAccess: '0x1FFFFF'
+should_not_match:
+  - name: Defender scanning lsass
+    event:
+      Channel: Microsoft-Windows-Sysmon/Operational
+      EventID: 10
+      SourceImage: 'C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.24090.11-0\MsMpEng.exe'
+      TargetImage: 'C:\Windows\system32\lsass.exe'
+      GrantedAccess: '0x1410'
+  - name: low-privilege query access
+    event:
+      Channel: Microsoft-Windows-Sysmon/Operational
+      EventID: 10
+      SourceImage: 'C:\Windows\System32\svchost.exe'
+      TargetImage: 'C:\Windows\system32\lsass.exe'
+      GrantedAccess: '0x1000'
+  - name: same fields but a process_creation event (logsource gate)
+    event:
+      Channel: Microsoft-Windows-Sysmon/Operational
+      EventID: 1
+      SourceImage: 'C:\Users\Public\svc.exe'
+      TargetImage: 'C:\Windows\system32\lsass.exe'
+      GrantedAccess: '0x1010'

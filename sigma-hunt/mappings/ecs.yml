@@ -1,0 +1,16 @@
+# Map Sysmon-style Sigma field names onto Elastic Common Schema (ECS) paths,
+# so the same rules run unchanged over ECS-normalized events (Elastic Agent,
+# Winlogbeat, etc.). Lookups fall back to the original Sigma name if the
+# mapped path is absent.
+field_mappings:
+  Image: process.executable
+  CommandLine: process.command_line
+  ParentImage: process.parent.executable
+  ParentCommandLine: process.parent.command_line
+  User: user.name
+  TargetImage: winlog.event_data.TargetImage
+  SourceImage: winlog.event_data.SourceImage
+  GrantedAccess: winlog.event_data.GrantedAccess
+  DestinationIp: destination.ip
+  DestinationPort: destination.port
+  EventID: event.code

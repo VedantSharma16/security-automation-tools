@@ -1,0 +1,36 @@
+title: Certutil Used To Download Or Decode Payload
+id: f8ebcf24-49c2-443c-9868-d71efd82c451
+status: stable
+description: Detects certutil.exe abused as a living-off-the-land downloader or base64 decoder.
+references:
+  - https://lolbas-project.github.io/lolbas/Binaries/Certutil/
+author: Vedant Sharma
+date: 2026-12-03
+tags:
+  - attack.command_and_control
+  - attack.t1105
+  - attack.defense_evasion
+  - attack.t1140
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    - Image|endswith: '\certutil.exe'
+    - OriginalFileName: 'CertUtil.exe'
+  selection_download:
+    CommandLine|windash|contains|all:
+      - '-urlcache'
+      - 'http'
+  selection_verifyctl:
+    CommandLine|windash|contains|all:
+      - '-verifyctl'
+      - 'http'
+  selection_decode:
+    CommandLine|windash|contains:
+      - '-decode '
+      - '-decodehex '
+  condition: selection_img and 1 of selection_d* or selection_img and selection_verifyctl
+falsepositives:
+  - Administrators decoding certificates (rare outside of PKI teams)
+level: high

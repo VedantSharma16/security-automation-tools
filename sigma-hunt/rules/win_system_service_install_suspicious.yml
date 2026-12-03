@@ -1,0 +1,37 @@
+title: Suspicious Service Installed
+id: 921e2eed-92b3-40c4-b2b5-f3483c5247b7
+status: stable
+description: |
+  Detects a new Windows service (System event 7045) whose binary path invokes
+  a shell or lives in a temp directory, as created by PsExec-style lateral
+  movement and many post-exploitation frameworks.
+references:
+  - https://attack.mitre.org/techniques/T1543/003/
+  - https://attack.mitre.org/techniques/T1569/002/
+author: Vedant Sharma
+date: 2026-12-03
+tags:
+  - attack.persistence
+  - attack.t1543.003
+  - attack.execution
+  - attack.t1569.002
+logsource:
+  product: windows
+  service: system
+detection:
+  selection_eid:
+    Provider_Name: 'Service Control Manager'
+    EventID: 7045
+  selection_path:
+    ImagePath|contains:
+      - 'powershell'
+      - 'cmd.exe /c'
+      - '%COMSPEC%'
+      - '\Temp\'
+      - '\ADMIN$\'
+  selection_regex:
+    ImagePath|re|i: '\\[a-z0-9]{8}\.exe$'
+  condition: selection_eid and 1 of selection_p* or (selection_eid and selection_regex)
+falsepositives:
+  - Installers that run a short-lived service from %TEMP%
+level: high

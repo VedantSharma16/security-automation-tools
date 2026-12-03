@@ -1,0 +1,39 @@
+title: Linux Reverse Shell Command Line
+id: 0d8a76b1-f04d-4918-be1b-624ecd9f9d46
+status: experimental
+description: Detects common reverse-shell one-liners (bash /dev/tcp, netcat -e, python/perl socket spawns).
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+author: Vedant Sharma
+date: 2026-12-03
+tags:
+  - attack.execution
+  - attack.t1059.004
+  - attack.command_and_control
+  - attack.t1095
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_devtcp:
+    CommandLine|contains: '/dev/tcp/'
+  selection_netcat:
+    Image|endswith:
+      - '/nc'
+      - '/ncat'
+      - '/netcat'
+    CommandLine|contains:
+      - ' -e /bin/'
+      - ' -c /bin/'
+  selection_interpreter:
+    CommandLine|contains|all:
+      - 'socket'
+      - 'connect('
+      - '/bin/'
+    CommandLine|contains:
+      - 'python'
+      - 'perl'
+  condition: 1 of selection_*
+falsepositives:
+  - Penetration tests and red-team exercises (correlate with engagement windows)
+level: critical

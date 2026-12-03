@@ -1,0 +1,19 @@
+rule_id: b3a2eed7-cd7b-4f4e-952c-ba72afe02254
+should_match:
+  - name: Word macro launches PowerShell
+    event:
+      ParentImage: 'C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE'
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+  - name: Excel launches mshta
+    event:
+      ParentImage: 'C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE'
+      Image: 'C:\Windows\System32\mshta.exe'
+should_not_match:
+  - name: Word opening Edge for a hyperlink
+    event:
+      ParentImage: 'C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE'
+      Image: 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+  - name: Explorer launching cmd
+    event:
+      ParentImage: 'C:\Windows\explorer.exe'
+      Image: 'C:\Windows\System32\cmd.exe'

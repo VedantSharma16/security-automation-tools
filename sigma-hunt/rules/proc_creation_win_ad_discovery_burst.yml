@@ -1,0 +1,36 @@
+title: Active Directory Privileged Group And Trust Discovery
+id: 7cd6e11f-d025-47bb-9f16-a8b2e53b00a2
+status: experimental
+description: Detects built-in tooling enumerating privileged AD groups or domain trusts, common early post-compromise discovery.
+references:
+  - https://attack.mitre.org/techniques/T1069/002/
+  - https://attack.mitre.org/techniques/T1482/
+author: Vedant Sharma
+date: 2026-12-03
+tags:
+  - attack.discovery
+  - attack.t1069.002
+  - attack.t1482
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_net:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+    CommandLine|contains:
+      - 'group "domain admins"'
+      - 'group "enterprise admins"'
+      - 'localgroup administrators /domain'
+  selection_nltest:
+    Image|endswith: '\nltest.exe'
+    CommandLine|windash|contains:
+      - '/domain_trusts'
+      - '/dclist'
+  filter_admin_tools:
+    ParentImage|endswith: '\mmc.exe'
+  condition: 1 of selection_* and not filter_admin_tools
+falsepositives:
+  - Helpdesk / AD admins running ad-hoc checks
+level: medium

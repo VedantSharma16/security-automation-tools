@@ -1,0 +1,39 @@
+title: Suspicious LSASS Process Access
+id: 3c4b9e06-9484-43ca-9045-2ede27eae97c
+status: experimental
+description: |
+  Detects a process opening lsass.exe with access rights typical of
+  credential-dumping tools (Mimikatz sekurlsa, procdump, comsvcs MiniDump),
+  excluding well-known security products.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: Vedant Sharma
+date: 2026-12-03
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+  filter_security_products:
+    SourceImage|startswith:
+      - 'C:\ProgramData\Microsoft\Windows Defender\'
+      - 'C:\Program Files\Windows Defender\'
+      - 'C:\Program Files\CrowdStrike\'
+  filter_system:
+    SourceImage:
+      - 'C:\Windows\System32\wininit.exe'
+      - 'C:\Windows\System32\csrss.exe'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Third-party EDR / backup agents not covered by the filters
+level: critical

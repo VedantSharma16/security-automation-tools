@@ -1,0 +1,196 @@
+{
+  "T1003": {
+    "name": "OS Credential Dumping",
+    "tactics": [
+      "credential_access"
+    ]
+  },
+  "T1003.001": {
+    "name": "OS Credential Dumping: LSASS Memory",
+    "tactics": [
+      "credential_access"
+    ]
+  },
+  "T1021.001": {
+    "name": "Remote Services: Remote Desktop Protocol",
+    "tactics": [
+      "lateral_movement"
+    ]
+  },
+  "T1027": {
+    "name": "Obfuscated Files or Information",
+    "tactics": [
+      "defense_evasion"
+    ]
+  },
+  "T1047": {
+    "name": "Windows Management Instrumentation",
+    "tactics": [
+      "execution"
+    ]
+  },
+  "T1048": {
+    "name": "Exfiltration Over Alternative Protocol",
+    "tactics": [
+      "exfiltration"
+    ]
+  },
+  "T1053.005": {
+    "name": "Scheduled Task/Job: Scheduled Task",
+    "tactics": [
+      "execution",
+      "persistence",
+      "privilege_escalation"
+    ]
+  },
+  "T1055": {
+    "name": "Process Injection",
+    "tactics": [
+      "defense_evasion",
+      "privilege_escalation"
+    ]
+  },
+  "T1059": {
+    "name": "Command and Scripting Interpreter",
+    "tactics": [
+      "execution"
+    ]
+  },
+  "T1059.001": {
+    "name": "Command and Scripting Interpreter: PowerShell",
+    "tactics": [
+      "execution"
+    ]
+  },
+  "T1059.004": {
+    "name": "Command and Scripting Interpreter: Unix Shell",
+    "tactics": [
+      "execution"
+    ]
+  },
+  "T1069.002": {
+    "name": "Permission Groups Discovery: Domain Groups",
+    "tactics": [
+      "discovery"
+    ]
+  },
+  "T1070.001": {
+    "name": "Indicator Removal: Clear Windows Event Logs",
+    "tactics": [
+      "defense_evasion"
+    ]
+  },
+  "T1078": {
+    "name": "Valid Accounts",
+    "tactics": [
+      "defense_evasion",
+      "persistence",
+      "privilege_escalation",
+      "initial_access"
+    ]
+  },
+  "T1087.002": {
+    "name": "Account Discovery: Domain Account",
+    "tactics": [
+      "discovery"
+    ]
+  },
+  "T1095": {
+    "name": "Non-Application Layer Protocol",
+    "tactics": [
+      "command_and_control"
+    ]
+  },
+  "T1105": {
+    "name": "Ingress Tool Transfer",
+    "tactics": [
+      "command_and_control"
+    ]
+  },
+  "T1110": {
+    "name": "Brute Force",
+    "tactics": [
+      "credential_access"
+    ]
+  },
+  "T1112": {
+    "name": "Modify Registry",
+    "tactics": [
+      "defense_evasion"
+    ]
+  },
+  "T1140": {
+    "name": "Deobfuscate/Decode Files or Information",
+    "tactics": [
+      "defense_evasion"
+    ]
+  },
+  "T1204.002": {
+    "name": "User Execution: Malicious File",
+    "tactics": [
+      "execution"
+    ]
+  },
+  "T1218.011": {
+    "name": "System Binary Proxy Execution: Rundll32",
+    "tactics": [
+      "defense_evasion"
+    ]
+  },
+  "T1482": {
+    "name": "Domain Trust Discovery",
+    "tactics": [
+      "discovery"
+    ]
+  },
+  "T1486": {
+    "name": "Data Encrypted for Impact",
+    "tactics": [
+      "impact"
+    ]
+  },
+  "T1490": {
+    "name": "Inhibit System Recovery",
+    "tactics": [
+      "impact"
+    ]
+  },
+  "T1543.003": {
+    "name": "Create or Modify System Process: Windows Service",
+    "tactics": [
+      "persistence",
+      "privilege_escalation"
+    ]
+  },
+  "T1547.001": {
+    "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+    "tactics": [
+      "persistence",
+      "privilege_escalation"
+    ]
+  },
+  "T1560": {
+    "name": "Archive Collected Data",
+    "tactics": [
+      "collection"
+    ]
+  },
+  "T1566.001": {
+    "name": "Phishing: Spearphishing Attachment",
+    "tactics": [
+      "initial_access"
+    ]
+  },
+  "T1569.002": {
+    "name": "System Services: Service Execution",
+    "tactics": [
+      "execution"
+    ]
+  },
+  "T1595": {
+    "name": "Active Scanning",
+    "tactics": [
+      "reconnaissance"
+    ]
+  }
+}

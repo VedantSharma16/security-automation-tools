@@ -1,0 +1,37 @@
+title: Scheduled Task Created From Suspicious Location Or Trigger
+id: ad682055-46cd-4991-b5eb-f9efdb23285f
+status: experimental
+description: |
+  Detects schtasks /create pointing at user-writable paths or using logon /
+  SYSTEM triggers commonly used for persistence. The windash modifier also
+  catches '-create' and unicode-dash evasions.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Vedant Sharma
+date: 2026-12-03
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.execution
+  - attack.t1053.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_create:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|windash|contains: ' /create '
+  selection_path:
+    CommandLine|contains:
+      - '\AppData\'
+      - '\Users\Public\'
+      - '\Temp\'
+      - '\ProgramData\'
+  selection_trigger:
+    CommandLine|windash|contains:
+      - '/sc onlogon'
+      - '/ru system'
+  condition: selection_create and (selection_path or selection_trigger)
+falsepositives:
+  - Software updaters that register tasks under ProgramData
+level: medium

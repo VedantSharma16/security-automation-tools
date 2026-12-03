@@ -1,0 +1,23 @@
+rule_id: 7cd6e11f-d025-47bb-9f16-a8b2e53b00a2
+should_match:
+  - name: domain admins enumeration
+    event:
+      Image: 'C:\Windows\System32\net.exe'
+      CommandLine: 'net group "Domain Admins" /domain'
+      ParentImage: 'C:\Windows\System32\cmd.exe'
+  - name: nltest trusts with dash flag
+    event:
+      Image: 'C:\Windows\System32\nltest.exe'
+      CommandLine: 'nltest -domain_trusts'
+      ParentImage: 'C:\Windows\System32\cmd.exe'
+should_not_match:
+  - name: admin console lookup
+    event:
+      Image: 'C:\Windows\System32\net.exe'
+      CommandLine: 'net group "Domain Admins" /domain'
+      ParentImage: 'C:\Windows\System32\mmc.exe'
+  - name: mapping a drive
+    event:
+      Image: 'C:\Windows\System32\net.exe'
+      CommandLine: 'net use Z: \\fs01\share'
+      ParentImage: 'C:\Windows\explorer.exe'

