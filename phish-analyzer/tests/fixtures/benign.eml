@@ -1,0 +1,26 @@
+Return-Path: <notifications@github.com>
+Received: from out-1.smtp.github.com (out-1.smtp.github.com [192.30.252.192]) by mx.example.org; Wed, 3 Dec 2026 15:20:00 +0000
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=github.com; dkim=pass header.d=github.com; dmarc=pass header.from=github.com
+From: GitHub <notifications@github.com>
+To: alice@example.org
+Subject: [security-automation-tools] CI run completed
+Date: Wed, 3 Dec 2026 15:20:00 +0000
+Message-ID: <ci-run-42@github.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="B2"
+
+--B2
+Content-Type: text/plain; charset="utf-8"
+
+Hi Alice,
+
+The workflow run for main completed successfully.
+View it at https://github.com/example/security-automation-tools/actions/runs/42
+
+--B2
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>Hi Alice,</p><p>The workflow run for main completed successfully.</p>
+<p><a href="https://github.com/example/security-automation-tools/actions/runs/42">View workflow run</a></p></body></html>
+
+--B2--

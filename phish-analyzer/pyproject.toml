@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phish-analyzer"
+version = "0.1.0"
+description = "Static phishing-email (.eml) triage: SPF/DKIM/DMARC, lookalike URLs, risky attachments, BEC language, with a prompt-injection-hardened LLM second opinion."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+phish-analyzer = "phishanalyzer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["phishanalyzer*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

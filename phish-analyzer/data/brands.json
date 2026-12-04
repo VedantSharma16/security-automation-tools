@@ -1,0 +1,20 @@
+{
+  "_comment": "Commonly impersonated brands and their legitimate organizational domains. Used for lookalike detection.",
+  "brands": {
+    "microsoft": ["microsoft.com", "office.com", "live.com", "microsoftonline.com", "outlook.com"],
+    "paypal": ["paypal.com"],
+    "apple": ["apple.com", "icloud.com"],
+    "google": ["google.com", "gmail.com"],
+    "amazon": ["amazon.com", "amazonaws.com"],
+    "docusign": ["docusign.com", "docusign.net"],
+    "dropbox": ["dropbox.com"],
+    "netflix": ["netflix.com"],
+    "linkedin": ["linkedin.com"],
+    "dhl": ["dhl.com"],
+    "fedex": ["fedex.com"],
+    "chase": ["chase.com"],
+    "wellsfargo": ["wellsfargo.com"]
+  },
+  "url_shorteners": ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "buff.ly", "rebrand.ly", "cutt.ly", "shorturl.at"],
+  "suspicious_tlds": ["zip", "mov", "xyz", "top", "click", "country", "gq", "tk", "ml", "cf", "ga", "work", "support", "rest", "cam"]
+}
